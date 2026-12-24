@@ -422,6 +422,9 @@ def gaussian_filter1d(
         weights *= (3.0 - x*x/s2)*x/(s2*s2)
     else:
         raise ValueError('mahotas.convolve.gaussian_filter1d: Order outside 0..3 not implemented')
+    # convolve1d applies the weights without flipping them, so the kernel is
+    # reversed here (this only matters for the odd orders)
+    weights = weights[::-1].copy()
     return convolve1d(array, weights, axis, mode, cval, out=out)
 
 
