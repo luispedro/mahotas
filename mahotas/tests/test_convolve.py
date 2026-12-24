@@ -70,6 +70,20 @@ def test_gaussian_order():
     for order in (1,2,3):
         g_mat = mahotas.gaussian_filter(im, 2., order=order)
 
+def test_gaussian_order_sign():
+    # the derivative of an increasing ramp is positive
+    ramp = np.arange(32, dtype=float)
+    d = mahotas.gaussian_filter1d(ramp, 2., order=1)
+    assert np.allclose(d[10:-10], 1., atol=1e-3)
+
+def test_gaussian_order_w_ndimage():
+    from scipy import ndimage
+    f = luispedro_jpg(1)[:64,:64].astype(float)
+    for order in (1, 2, 3, (1,0), (0,1), (1,2), (3,0), (0,3)):
+        g = mahotas.gaussian_filter(f, 2., order=order)
+        n = ndimage.gaussian_filter(f, 2., order=order)
+        assert np.allclose(g, n)
+
 def test_gaussian_order_high():
     im = np.arange(64*64).reshape((64,64))
     for order in [

@@ -33,6 +33,9 @@ Version 1.4.19+
 	* Fix fill_polygon() with polygons extending outside the canvas:
 	  negative coordinates wrapped around to the other side and rows
 	  below the canvas raised IndexError.
+	* Fix sign of gaussian_filter1d() and gaussian_filter() for odd
+	  derivative orders (1 and 3): the result was the negative of the
+	  derivative (unless an even number of axes used an odd order).
 
 Version 1.4.19 2026-09-22 by luispedro
 	* Require Python 3.10 or later; support Python 3.14 and NumPy 2.x
